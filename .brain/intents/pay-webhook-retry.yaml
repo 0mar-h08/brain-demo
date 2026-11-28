@@ -1,0 +1,10 @@
+id: pay-webhook-retry
+scope:
+  - src/billing/webhook.ts
+must_be_true:
+  - A second delivery of the same event id does not create a second charge.
+must_remain_false:
+  - A new event id is ignored.
+linked_invariants:
+  - no-double-charge
+status: active
