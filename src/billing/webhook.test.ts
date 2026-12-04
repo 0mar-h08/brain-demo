@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import { getCharges, resetCharges } from "./charge.ts";
-import { handleBillingWebhook, resetProcessedEvents } from "./webhook.ts";
+import {
+  handleBillingWebhook,
+  pendingCount,
+  resetProcessedEvents,
+} from "./webhook.ts";
 
 describe("billing webhook", () => {
   beforeEach(() => {
@@ -39,5 +43,33 @@ describe("billing webhook", () => {
     assert.equal(second.charged, false);
     assert.equal(second.record, undefined);
     assert.equal(getCharges().length, 1);
+  });
+
+  it("tracks distinct processed webhook event ids with pendingCount", () => {
+    assert.equal(pendingCount(), 0);
+
+    handleBillingWebhook({
+      id: "evt_003",
+      customerId: "cus_789",
+      amountCents: 1000,
+    });
+    assert.equal(pendingCount(), 1);
+
+    handleBillingWebhook({
+      id: "evt_003",
+      customerId: "cus_789",
+      amountCents: 1000,
+    });
+    assert.equal(pendingCount(), 1);
+
+    handleBillingWebhook({
+      id: "evt_004",
+      customerId: "cus_789",
+      amountCents: 2000,
+    });
+    assert.equal(pendingCount(), 2);
+
+    resetProcessedEvents();
+    assert.equal(pendingCount(), 0);
   });
 });

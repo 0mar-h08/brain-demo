@@ -22,6 +22,10 @@ export function handleBillingWebhook(event: WebhookEvent): WebhookResult {
   return { charged: true, record };
 }
 
+export function pendingCount(): number {
+  return processedEventIds.size;
+}
+
 export function resetProcessedEvents(): void {
   processedEventIds.clear();
 }

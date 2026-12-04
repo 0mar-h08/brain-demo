@@ -1,0 +1,18 @@
+id: in-src-billing-webhook-ts-add-an-exported-function-pendingcount
+scope:
+  - src/billing/webhook.ts
+  - src/billing/webhook.test.ts
+must_be_true:
+  - pendingCount() in src/billing/webhook.ts is exported and returns
+    processedEventIds.size, representing the count of distinct webhook event ids
+    processed since startup or the last resetProcessedEvents() call.
+  - src/billing/webhook.test.ts includes a test verifying pendingCount() starts
+    at 0, increments for each new distinct webhook event id, does not increment
+    on duplicate event ids, and resets to 0 after resetProcessedEvents().
+must_remain_false:
+  - Calling pendingCount() mutates processedEventIds or triggers a charge.
+  - Repeated webhook event ids are charged twice or double-counted by
+    pendingCount().
+linked_invariants:
+  - no-double-charge
+status: active
