@@ -12,4 +12,4 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: 0mar-h08/codebase-brain@master
+      - uses: 0mar-h08/codebase-brain@v1.0.0

@@ -1,0 +1,9 @@
+id: use-v1-tag
+scope:
+  - .github/workflows/brain.yml
+must_be_true:
+  - The brain workflow in .github/workflows/brain.yml uses the action ref "v1.0.0" instead of "master".
+must_remain_false:
+  - The workflow ref "master" remains in .github/workflows/brain.yml.
+linked_invariants: []
+status: active
