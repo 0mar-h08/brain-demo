@@ -5,9 +5,9 @@ This is a small sample TypeScript project already wired to [Codebase Brain](http
 ## Steps (all in your browser)
 
 1. Click **Use this template**, then **Create a new repository**. Leave "Include all branches" unticked. Open the **Actions** tab; if GitHub asks, click the button to enable workflows.
-2. Open `src/billing/webhook.ts`, click the pencil icon, add a line `// try-it` at the end, click **Commit changes...**, choose **Create a new branch for this commit and start a pull request**, name it `try-1`, then click **Propose changes** and **Create pull request**.
+2. Open `src/billing/webhook.ts`, click the pencil icon, add a line `// try-it` at the end, and click **Commit changes...**. Choose **Create a new branch for this commit and start a pull request**. GitHub pre-fills a branch name like `yourname-patch-1`: leave it exactly as it is. Click **Propose changes**, then **Create pull request**.
 3. Wait about a minute. The pull request gets a Codebase Brain comment: `Blocked: intent_missing`. You changed code without saying why.
-4. On the Code tab, switch to the `try-1` branch, click **Add file**, then **Create new file**. Name it `.brain/intents/try-it.yaml`, paste this, and commit directly to `try-1`:
+4. On the pull request page, find the line "wants to merge 1 commit into `main` from `yourname-patch-1`" and click the branch name after "from". This opens your branch. Click **Add file**, then **Create new file**. Name it `.brain/intents/try-it.yaml`, paste this, choose **Commit directly to the `yourname-patch-1` branch** (never `main`), and commit:
 
    ```yaml
    id: try-it
@@ -21,8 +21,10 @@ This is a small sample TypeScript project already wired to [Codebase Brain](http
      - no-double-charge
    status: active
    ```
+
+   Reload the pull request: **Files changed** must now list two files. If it lists one, the file went to the wrong branch.
 5. Wait about a minute. The same comment now shows a pass summary: your intent, the files, and `node --test passed`.
-6. Still on `try-1`, edit `src/auth/session.ts`, add a line `// oops`, and commit directly to `try-1`.
+6. Open your branch again through the pull request's branch link, edit `src/auth/session.ts`, add a line `// oops`, and commit directly to that branch.
 7. Wait about a minute. The comment now says `Blocked: undeclared_file` for `src/auth/session.ts`. That folder is off limits in `brain.config.yaml`, and your intent did not declare it.
 8. Edit `src/auth/session.ts` again, delete the `// oops` line, and commit. The check goes green again.
 
